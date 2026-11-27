@@ -1,67 +1,96 @@
-# Ajay-TheLegend — Antigravity implementation brief
+# Ajay-TheLegend — personal karaoke Android app
 
-## Goal
-Build an independent native Android app for one family singer. He selects a backing track, hears it through headphones, sings into a microphone, and records camera video. The saved MP4 contains his real microphone recording mixed with the original backing-track file, with no watermark. This is an independent project with no dependencies, credentials, Firebase projects, or code changes belonging to VocoFlo.
+## Authoritative scope correction
 
-App display name: **Ajay-TheLegend** (exact capitalization and hyphen).
-Repository: https://github.com/chetan1004/ajay-karaoke-app
-The repository already exists. Work here; do not create a duplicate repository or change visibility.
-Suggested application ID: com.chetan1004.ajaythelegend (verify availability locally; do not imply a registered company).
+The founder wants the core solo karaoke experience of Smule for one individual, inside the Android app. The prior computer-preparation/ZIP-transfer workflow is superseded as the normal user experience. Do not ask Ajay to run a computer utility, manually combine audio, or move prepared packages before singing.
 
-## Scope and cost constraint
-Personal use, no accounts, advertisements, subscriptions, social feed, duets, or Play Store release required. Deliver an installable debug APK first. No paid API or cloud deployment without an explicit decision from the founder. Initial library: approximately 50 songs, expandable. Do not commit songs, recordings, extracted stems, model weights, secrets, or personal files to Git.
+App display name: **Ajay-TheLegend**. Repository: https://github.com/chetan1004/ajay-karaoke-app.
+Work in this existing repository, preserve its visibility, and keep it completely separate from VocoFlo. Use an original interface and assets; Smule describes the intended functionality.
 
-Automatic song preparation is part of the product, not a permanently mocked future feature. Stage implementation to prove recording first, then integrate preparation. Do not claim completion of the whole product after the recorder milestone.
+## End-to-end user experience
 
-## Recommended architecture
-1. Native Kotlin and Jetpack Compose Android application: library, import, recording, review/export screens. Investigate current CameraX, Android audio capture/playback APIs, and MediaCodec/MediaMuxer or Media3 export capabilities before choosing an implementation. Verify the selected export path actually supports the required mixing; do not assume a library does it automatically.
-2. Local Python song-preparation utility on the founder's computer. An imported full-song audio file is separated into vocals and accompaniment using an existing open-source model. Candidate: Demucs, with dependency and license review; the original facebookresearch repository is archived, so select a maintained distribution/fork or document a pinned, validated version. Evaluate CPU and Apple Silicon compatibility on the actual computer. Do not require CUDA. First model download needs internet; thereafter use locally cached models.
-3. Transcribe the isolated vocals and estimate line timing using a multilingual transcription/alignment pipeline. Whisper/WhisperX are candidates, not proof of accurate Hindi singing recognition. Test Hindi and English songs, check available language alignment models and platform support. Preserve instrumental sections without invented lyrics. Keep lyrics editable and include paste/import fallback for poor results. Treat generated lyrics as a draft.
-4. Package each prepared song as a ZIP containing a versioned manifest, accompaniment audio, and UTF-8 timed lyrics (LRC or JSON). Import ZIPs through Android's file picker. This initial flow runs preparation on the computer, then transfers the package; it is not an all-on-phone extraction promise.
-5. After the pipeline works, optionally add an authenticated local-network processing service so the phone can submit a song to that computer and receive the prepared package. Bind locally by default, use pairing/authentication for network access, do not expose an unauthenticated upload service to the internet. Clearly report when the computer is unavailable. A service available from anywhere is a separate deployment/cost decision.
+1. Open the app and browse/search the personal song library (initially about 50 songs, expandable).
+2. Select an existing prepared song, or add a new song from the phone or a supported internet source.
+3. For a full song, tap Prepare karaoke inside the app. Automatically obtain an instrumental backing track and draft timed lyrics. Show actual progress, allow cancellation/retry, and explain failures.
+4. Preview the backing track, review/correct lyrics when needed, and save the song to the library.
+5. Connect headphones and microphone; check the selected input and recording level.
+6. Start recording. Music plays through headphones; the app displays synchronized scrolling lyrics and camera preview while recording the singer and video.
+7. Review the actual performance with independent voice/music volume, timing adjustment, and basic reverb.
+8. Save/share an MP4 containing the camera video, singer's voice, and digitally mixed backing music, with no watermark or branded outro.
+9. Open saved songs and recordings again. Prepared songs must support offline singing and recording.
 
-## Song sources
-Support user-provided audio files and permitted direct downloadable audio URLs. Do not advertise arbitrary YouTube, Spotify, or streaming links as downloadable song files. Search for a song, obtaining its audio, separating vocals, and transcribing lyrics are different capabilities. In version one, importing a file initiates automatic separation and lyric drafting on the computer. No paid lyrics service required. Preserve source metadata where supplied.
+All of this must be operable from the phone. This does not dictate that all AI inference runs on the phone: a backend can serve app requests if a workable service and operating budget are explicitly agreed. Do not silently substitute a computer-dependent workflow.
 
-## Recording requirements
-- Pick song, preview accompaniment, optionally show scrolling line lyrics, count in, then record.
-- Headphones carry accompaniment. Microphone capture contains the singer; final export mixes in the accompaniment digitally. Never depend on speaker leakage or recording another app's playback.
-- Use real capture/playback timestamps and a shared timeline where possible. Measure device latency and resampling. Include adjustable vocal timing offset in review and remember calibrated settings per supported route where practical.
-- Avoid double microphone capture: plan explicitly how camera capture and audio capture coexist. Do not mix both a camera microphone track and a separately captured copy of the same voice.
-- First validate wired headphones and the actual external microphone. Detect/report the selected audio route, and provide a short input-level/recording check. USB and analog microphone support depend on Android/device hardware; verify rather than claim universal support.
-- Bluetooth can introduce latency, profile changes, and microphone quality differences. Treat it as unverified until tested; never claim low-latency Bluetooth support from an emulator run.
-- Retain raw voice and backing reference until the user discards the take. Review must allow independent voice/music gains and timing offset, replay, retry, discard, and export.
-- Protect against clipping; use gain staging and a limiter or equivalent export strategy. Preserve the actual performance. Pitch correction and live vocal effects are outside initial scope.
-- Export a commonly playable MP4 (H.264 video/AAC audio where supported), default 720p or 1080p based on device capability, with no logo, credits, or branded outro. Save using MediaStore and share via Android's share sheet.
-- Handle microphone/camera permission denial, missing microphone, headphone disconnect, interruption, low storage, app backgrounding, export failure, and cancellation. Preserve recoverable takes and provide clear next actions.
+## Included and excluded scope
 
-## Implementation milestones
-1. Inspect toolchain and hardware assumptions; write a short implementation plan. Create README.md, AGENTS.md, docs/ARCHITECTURE.md, docs/ACCEPTANCE.md, and a task list. Verify current dependencies from official documentation. Keep this a separate project from VocoFlo.
-2. Build one-song vertical slice: import an already prepared backing file, record real voice plus camera while headphones play, adjust gains/offset, export MP4 without watermark. Do not start with 50 bundled copyrighted songs.
-3. Implement library persistence and prepared-song ZIP import, editable line lyrics, deletion, and share/export recovery. Prove playback and recording offline after import.
-4. Implement real automatic separation and draft timed lyrics on the computer. Test one Hindi and one English song end to end. Report source-vocal leakage, musical artifacts, lyric mistakes, elapsed processing time, computer requirements, and model downloads. Do not substitute simulated stems or canned lyrics.
-5. Connect the pipeline through package import; optionally implement the local-network service only after the core pipeline passes. Batch-prepare the approximately 50-song library outside Git, and document the transfer workflow.
+Required: native Android; personal song search/library; add-song flow; automatic accompaniment extraction; automatic draft lyrics and line timing with correction fallback; scrolling lyrics during singing; headphone playback; external mic selection/check where supported; camera/audio-only recording modes; reliable capture/synchronization; mix review; basic vocal reverb; saving/sharing; offline use of prepared songs; approximately 50-song capacity, not a hard cap.
 
-## Acceptance evidence
-The founder must be able to install an APK and reproduce:
-- A 30-second and a full-song recording on a real Android phone with headphones and the actual mic; export contains both audible singing and accompaniment, with aligned video and no significant accumulated drift. Measure and report timing error and any remaining limitations.
-- Music remains in exported MP4 even though it never played aloud into the mic.
-- Changing voice/music gains changes the exported mix; original voice remains recoverable until discard.
-- Automatic preparation really creates accompaniment and draft lyrics from a full song; poor or failed lyric generation is disclosed and editable, not invented silently.
-- Imported song remains usable with internet and computer disconnected.
-- Export plays in the phone gallery and can be shared through WhatsApp; no watermark anywhere in the exported frame or outro.
-- Permission denial, unavailable route, headphone disconnect, and interrupted export recover without losing already saved recordings.
+Single-user scope omits public profiles, followers, social feeds, competitions, live rooms, collaborative duets, subscriptions, advertising, and a commercial multi-user service. Do not infer those features from the reference to Smule. Key/tempo controls and pitch correction can be evaluated after the required flow works; they are not prerequisites for the first recording milestone.
 
-Use meaningful automated checks for timestamp/sample calculations and mix clipping where appropriate. Emulator tests do not establish microphone compatibility, headphones, sound quality, latency, or full-song synchronization. Document actual tests and explicitly mark untested behavior.
+Do not claim an unrestricted commercial song catalogue. A searchable personal library is required. Online discovery must be explicit about its actual audio/lyrics sources and availability. Searching by title does not itself provide downloadable audio.
 
-## Start instruction
-Read this brief completely. Implement milestone 1 and then milestone 2. Produce a real build, evidence, and a next-step report. Continue through the remaining milestones when prerequisites are satisfied. Use real local processing rather than paid API placeholders. If a hardware test needs the founder, finish all independent work first and state the exact test needed. Never claim a feature works solely because code compiles.
+## Cost and processing feasibility
 
-## References checked 27 November 2026
-- https://ai.google.dev/gemini-api/docs/aistudio-build-mode
-- https://antigravity.google/docs/ide/extensions/android-studio/
-- https://github.com/facebookresearch/demucs (archived original)
-- https://github.com/adefossez/demucs
-- https://github.com/m-bain/whisperX
+The founder requested a free personal app. No paid APIs, subscriptions, GPU rentals, purchases, or cloud deployment are authorized. Development tools and open-source model code do not guarantee zero operating cost.
 
-Google AI Studio and Antigravity are development tools. They do not eliminate the need for a music separation pipeline, real-device recording checks, or processing resources. Self-hosted models avoid per-song API charges but still consume computer time, electricity, storage, and maintenance.
+Before committing to an extraction architecture, perform a small real feasibility investigation:
+- Identify the actual target Android model, available RAM/storage, Android version, and microphone/headphone connection when obtainable. Continue independent development while hardware details are pending.
+- Evaluate an existing separation model and multilingual singing transcription/alignment pipeline that could run on-device. Check current supported runtimes, conversion feasibility, licensing, model download size, memory, elapsed processing time, battery/thermal behavior, and acceptable song length. Do not assume Python desktop packages install directly on Android.
+- If on-device preparation is practical, implement it behind a preparation interface with cached results, cancellation, and bounded resource use. Benchmark a full song before claiming support.
+- If it is impractical on the target phone, present a concrete backend option, cost/usage limits, availability, and privacy implications for a founder decision. A phone-controlled backend can meet the user experience; a required always-on family computer is not the approved default.
+- Do not promise a free hosted service without verifying terms, quotas, and actual availability. No automatic paid fallback.
+- A developer-side desktop experiment is permitted to evaluate models, but is not proof of shipped in-app preparation or completion of the product.
+- Keep the recorder/library usable and progress all independent work while any compute decision is pending. Describe blocked extraction honestly.
+
+Possible model families to investigate include maintained Demucs-derived separation implementations and multilingual transcription/alignment tools. These are research candidates, not an approved Android implementation. Validate Hindi and English singing; do not assume speech transcription accuracy transfers to singing.
+
+## Song sourcing and lyrics
+
+Support Android file import first and permitted direct downloadable audio sources where feasible. Downloading arbitrary streaming links is not promised. Do not build a button that pretends a YouTube/Spotify search result is an available audio file.
+
+Preserve source metadata. Keep songs and derived lyrics/stems outside Git. A full song must be processed automatically through the app flow once the processing architecture is validated.
+
+Generated lyrics are editable drafts. Prefer accurate existing timed lyrics from an available permitted source when possible; otherwise transcribe the vocals and estimate timing. Support paste/plain-text/LRC import as recovery, not the normal substitute for automation. Handle Hindi script and English. Instrumental passages must not produce invented lyrics. If lyrics fail, allow recording with backing music and clearly disclose the missing lyrics.
+
+## Android recording and mixing
+
+Use Kotlin/Jetpack Compose. Investigate current official CameraX, playback/capture, encoding, and export APIs and prove the selected combination supports the required pipeline.
+
+- Backing playback goes to headphones. Record microphone input separately and digitally add the backing file at export. Never depend on speaker leakage or another app's audio.
+- Plan microphone ownership between camera/video and audio capture. Avoid duplicate voice capture or mixing the same voice twice.
+- Preserve actual capture/playback timestamps, handle resampling, measure route latency, and keep a stable timeline. Offer vocal timing offset in review.
+- First prove wired headphones and the actual external mic. USB/analog support is hardware-dependent; report observed routes. Bluetooth needs separate testing and may have latency/profile limitations.
+- Preserve the raw voice until discard. Independent voice and music gains, bypassable basic reverb, and offset adjustments must affect replay and exported mix consistently.
+- Avoid clipping and destructive overwriting of originals. Preserve the real performance.
+- Export commonly playable MP4, preferably H.264/AAC where supported, at a tested 720p/1080p profile. Save through MediaStore and share through the Android share sheet.
+- Handle permissions, missing/denied mic or camera, disconnects, interruptions, low storage, cancellation, backgrounding, and failed exports. Recover saved work.
+- No app name, logo, credits, or outro in exported recordings. App branding remains inside the app.
+
+## Implementation sequence
+
+1. Read this brief and AGENTS.md. Inspect toolchain/repository and document architecture, tasks, and acceptance checks. Start the extraction feasibility investigation alongside recorder development.
+2. Build a real one-song vertical slice: backing playback through headphones, synchronized scrolling lyrics, camera/mic capture, review/mix, and watermark-free MP4 export. An imported backing track is acceptable for this intermediate milestone only.
+3. Add persistent library/search, add-song UI, lyrics correction, recordings library, basic reverb, offline operation, and recovery.
+4. Implement the validated preparation engine through the in-app add-song flow. Prove separation and timed draft lyrics on Hindi and English examples. If compute is unresolved, report that blocking decision rather than declaring the app finished.
+5. Complete full-song hardware verification and populate the approximately 50-song personal library through the supported app workflow.
+
+No paid service or deployment without explicit approval. Do not expand into social features or polish a large interface before the recording pipeline works.
+
+## Acceptance and evidence
+
+Report actual builds, APK path, checks, measurements, and remaining limitations. Required final outcomes:
+- Ajay adds a full song through the app and receives real accompaniment plus draft timed lyrics without running a computer tool or manually transferring a package.
+- Cached songs remain available with internet/backend disconnected.
+- Lyrics scroll in time while headphones play music and camera/mic record.
+- Export contains both music and real singing even though music was never played into the room.
+- A 30-second take and a full-song take remain aligned. Measure start/end offset and drift rather than claiming sync from compilation.
+- Independent gains, reverb bypass, and timing offset affect the exported result correctly; raw voice remains recoverable.
+- Actual external mic/headphone route works on the physical target Android. Clearly mark untested routes.
+- Saved videos play in the gallery and can be shared to WhatsApp with no watermark.
+- Permission, processing, disconnect, storage, and export failures have clear recovery.
+
+Use meaningful tests for timing, mixing, clipping, persistence, and processing state as appropriate. Emulator success does not establish microphone compatibility, perceptual audio quality, or real-device performance.
+
+## Start instruction for Antigravity
+
+Pull this repository and read the current README.md, AGENTS.md, and this brief. This revision supersedes the earlier mandatory desktop-preparation flow. Implement the real Android recording milestone and investigate extraction feasibility. Work toward the complete phone-operated solo karaoke experience. Do not replace required preparation with a permanent desktop script, fake success, canned lyrics, or API stubs. Commit completed work and report evidence. Ask only for concrete missing hardware information or a real compute/cost decision when it blocks dependent work.
