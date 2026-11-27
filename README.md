@@ -1,40 +1,30 @@
 # Ajay-TheLegend
 
-A personal Android karaoke recorder for Ajay: hear the backing track through headphones, sing into a microphone, record camera video, and save a video containing both voice and music with **no watermark**.
+A personal Android karaoke app for Ajay, with the core solo singing experience of Smule: select a song, hear backing music through headphones, follow lyrics, record camera and microphone, then save/share the combined performance without a watermark.
 
 ## Current status
 
-This repository contains the implementation brief and development instructions. No Android app, audio-processing pipeline, or APK has been implemented or tested yet.
+Implementation brief and agent instructions only. No app, extraction pipeline, or APK has been built or tested yet.
+
+## Current scope — phone-operated experience
+
+- Browse/search a personal library of about 50 songs, expandable.
+- Add a full song in the app; automatically prepare instrumental music and draft timed lyrics.
+- Show synchronized scrolling lyrics while playing music through headphones and recording voice/video.
+- Review voice/music balance, timing, and basic vocal reverb.
+- Save/share recordings without a logo; reuse prepared songs offline.
+- No public social features or subscriptions.
+
+**The previous required computer preparation and ZIP transfer workflow is superseded.** Ajay must operate the experience from his phone. On-device extraction must be benchmarked; a backend is an alternative only after its availability and cost are agreed. Do not promise zero-cost cloud computing or universal song downloads.
 
 ## Start here
 
-1. Read [AGENTS.md](AGENTS.md).
-2. Read [ANTIGRAVITY_BUILD_BRIEF.md](ANTIGRAVITY_BUILD_BRIEF.md).
-3. Implement a real one-song recording/export flow first.
-4. Add the song library and automatic song preparation.
-
-## Intended experience
-
-- Import a song; automatically prepare its backing music and draft timed lyrics.
-- Keep approximately 50 prepared songs on the phone, with room to add more.
-- Select a song, check the microphone/headphones, and record video plus voice.
-- Adjust voice volume, music volume, and timing; replay and export/share MP4.
-- Prepared songs and recordings work offline.
-
-The first preparation pipeline runs on a computer using local models, then transfers a song package to Android. Extraction directly on the phone and an always-available cloud service are not part of the initial implementation. Lyrics are drafts with correction/import fallback. Downloading arbitrary streaming links is not promised.
-
-## Technology and cost
-
-Native Android with Kotlin/Jetpack Compose. Evaluate current Android recording/export APIs and existing open-source separation/transcription tools. No paid APIs, cloud deployment, ads, or subscriptions are authorized. Local processing consumes computer resources and requires initial model downloads.
-
-## Separation from other projects
-
-This app is independent of VocoFlo. Do not reuse its credentials, backend, Firebase project, package, or repository.
+Read [AGENTS.md](AGENTS.md) and [ANTIGRAVITY_BUILD_BRIEF.md](ANTIGRAVITY_BUILD_BRIEF.md). Build and validate the real recorder first while investigating music/lyrics preparation. A recorder-only APK is an intermediate milestone, not the completed product.
 
 ## Antigravity start prompt
 
-> Clone https://github.com/chetan1004/ajay-karaoke-app into a separate folder. The exact Android app display name is Ajay-TheLegend. Read AGENTS.md and ANTIGRAVITY_BUILD_BRIEF.md completely, then implement milestones 1 and 2. Deliver an installable debug APK and an honest validation report. Use real microphone capture and digitally mix the backing track into exported camera video. Continue with the library and real automatic song preparation after the recording milestone is validated. No paid services or VocoFlo changes. Commit completed work to this repository. Do not claim hardware validation from emulator results.
+> Pull https://github.com/chetan1004/ajay-karaoke-app into a separate project folder. Read the current AGENTS.md and ANTIGRAVITY_BUILD_BRIEF.md completely; the scope now requires the full phone-operated solo karaoke experience. Implement the first recording milestone with scrolling lyrics, real mic/camera capture, headphone music, mix review, and watermark-free export. Investigate and validate automatic backing-track and draft-lyrics preparation through the app. Do not require Ajay to use a computer utility or transfer song packages as the normal workflow. No paid services or VocoFlo changes. Commit work and deliver APK/build evidence plus any specific unresolved hardware or compute decision.
 
-## Media and privacy
+## Project boundaries
 
-Keep songs, lyrics derived from songs, recordings, extracted stems, and model weights outside Git. Use files and download sources that permit the intended use. Never commit secrets or personal files.
+Native Android with Kotlin/Jetpack Compose. Original branding: Ajay-TheLegend. Independent of VocoFlo, its credentials, backends, Firebase projects, and repositories. Preserve repository visibility. Keep songs, lyrics, recordings, stems, models, and secrets outside Git. No paid services, purchases, or cloud deployments are authorized.
