@@ -1,0 +1,56 @@
+# Local media, derived content, and models
+*.mp3
+*.m4a
+*.wav
+*.flac
+*.aac
+*.ogg
+*.mp4
+*.mov
+*.mkv
+*.lrc
+*.srt
+*.pt
+*.pth
+*.onnx
+*.safetensors
+songs/
+recordings/
+stems/
+prepared-songs/
+model-cache/
+uploads/
+exports/
+
+# Android/local build configuration and signing
+.gradle/
+.kotlin/
+**/build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+key.properties
+captures/
+.externalNativeBuild/
+.cxx/
+.idea/
+*.iml
+
+# Secrets and machine-local state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+service-account*.json
+google-services.json
+.DS_Store
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
