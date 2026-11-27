@@ -1,0 +1,8 @@
+{
+  "name": "Ajay-TheLegend",
+  "description": "Personal solo karaoke studio for Android with on-device instrumental extraction, synced scrolling lyrics, headphone playback, camera and external mic recording, non-destructive DSP mixing, and watermark-free MP4 export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

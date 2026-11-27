@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path name="karaoke_exports" path="karaoke/exports/" />
+    <files-path name="karaoke_recordings" path="karaoke/recordings/" />
+    <cache-path name="shared_cache" path="." />
+</paths>

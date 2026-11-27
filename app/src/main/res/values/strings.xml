@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ajay-TheLegend</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_recordings">Recordings</string>
+    <string name="nav_studio">Audio Rig</string>
+    <string name="hero_subtitle">Personal Solo Vocal Studio</string>
+    <string name="hero_tagline">Offline backing tracks, synced lyrics, studio mix &amp; watermark-free MP4.</string>
+    <string name="action_add_song">Add Song</string>
+    <string name="action_sing">Sing</string>
+    <string name="action_prepare_karaoke">Prepare Karaoke</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_save_song">Save to Library</string>
+    <string name="action_export_mp4">Save Watermark-Free Video</string>
+    <string name="action_export_m4a">Save Watermark-Free Audio</string>
+    <string name="action_share">Share</string>
+    <string name="search_songs_placeholder">Search songs, artists, or language…</string>
+    <string name="empty_library_title">Your Stage Awaits</string>
+    <string name="empty_library_body">Import any MP3, M4A, or WAV song from your phone to extract an instrumental track and sync lyrics automatically.</string>
+    <string name="empty_recordings_title">No Performances Yet</string>
+    <string name="empty_recordings_body">Pick a prepared song, plug in headphones, and record your first solo studio take.</string>
+    <string name="warning_no_headphones">Connect wired or USB headphones before recording so backing music stays isolated from your microphone.</string>
+    <string name="warning_bluetooth_latency">Bluetooth audio detected — latency can vary. Use the Mix Studio timing offset slider after recording.</string>
+    <string name="lyrics_missing_notice">No lyrics attached yet. You can still sing with the backing track or add/sync lyrics anytime.</string>
+    <string name="permission_camera_mic_rationale">Ajay-TheLegend needs Microphone access to capture your singing and Camera access for video recording.</string>
+</resources>

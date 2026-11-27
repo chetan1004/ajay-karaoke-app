@@ -1,30 +1,23 @@
 # Ajay-TheLegend
 
-A personal Android karaoke app for Ajay, with the core solo singing experience of Smule: select a song, hear backing music through headphones, follow lyrics, record camera and microphone, then save/share the combined performance without a watermark.
+A native Android solo karaoke studio built with Kotlin, Jetpack Compose, Material 3, Room, CameraX, Media3, and custom on-device audio DSP.
 
-## Current status
+## Features
 
-Implementation brief and agent instructions only. No app, extraction pipeline, or APK has been built or tested yet.
+- **Offline Personal Song Library (Room)**: Search and organize songs by title, artist, or language (Hindi, English, Bilingual). Prepared songs play and record fully offline.
+- **Phone-Operated Song Preparation**:
+  - Import MP3, M4A, WAV, FLAC, OGG, or AAC directly from device storage (zero-permission SAF picker) or permitted direct audio URLs.
+  - Decode on-device via `MediaExtractor`/`MediaCodec` to 44.1 kHz stereo PCM WAV with bass-preserving Mid-Side vocal suppression (detects mono tracks honestly without faking separation) or import ready instrumental tracks directly.
+  - Fetch synced or plain lyrics from LRCLIB (supporting Hindi Devanagari and English), import `.lrc`/`.txt`, paste text with vocal-region timing estimation, and refine timing via interactive Tap-to-Sync.
+- **Solo Vocal Booth & Synchronized Recording**:
+  - Live hardware monitor (`AudioManager` / `AudioDeviceCallback`) for wired headphones, USB audio, Bluetooth latency warnings, and selectable external microphones with real-time dBFS / clipping meter.
+  - Exclusive microphone ownership via `AudioRecord` (`raw_vocal.wav`) paired with silent CameraX H.264 video capture (720p/1080p, front/back) or Audio-Only mode, plus low-latency `AudioTrack` headphone playback driving 60fps synchronized scrolling lyrics.
+- **Non-Destructive Mix Studio & Watermark-Free Export**:
+  - Real-time software mixer preview synced with muted Media3 video playback.
+  - Independent voice gain, backing music gain, vocal timing sync offset (`-500 ms` to `+500 ms`), and bypassable stereo Schroeder vocal reverb with soft-knee clipping protection. Raw vocals remain preserved until discarded.
+  - Exports watermark-free H.264/AAC `.mp4` (or `.m4a` audio-only) directly to Android MediaStore Gallery and system Share Sheet.
 
-## Current scope — phone-operated experience
+## Known Limitations & Physical Device Verification
 
-- Browse/search a personal library of about 50 songs, expandable.
-- Add a full song in the app; automatically prepare instrumental music and draft timed lyrics.
-- Show synchronized scrolling lyrics while playing music through headphones and recording voice/video.
-- Review voice/music balance, timing, and basic vocal reverb.
-- Save/share recordings without a logo; reuse prepared songs offline.
-- No public social features or subscriptions.
-
-**The previous required computer preparation and ZIP transfer workflow is superseded.** Ajay must operate the experience from his phone. On-device extraction must be benchmarked; a backend is an alternative only after its availability and cost are agreed. Do not promise zero-cost cloud computing or universal song downloads.
-
-## Start here
-
-Read [AGENTS.md](AGENTS.md) and [ANTIGRAVITY_BUILD_BRIEF.md](ANTIGRAVITY_BUILD_BRIEF.md). Build and validate the real recorder first while investigating music/lyrics preparation. A recorder-only APK is an intermediate milestone, not the completed product.
-
-## Antigravity start prompt
-
-> Pull https://github.com/chetan1004/ajay-karaoke-app into a separate project folder. Read the current AGENTS.md and ANTIGRAVITY_BUILD_BRIEF.md completely; the scope now requires the full phone-operated solo karaoke experience. Implement the first recording milestone with scrolling lyrics, real mic/camera capture, headphone music, mix review, and watermark-free export. Investigate and validate automatic backing-track and draft-lyrics preparation through the app. Do not require Ajay to use a computer utility or transfer song packages as the normal workflow. No paid services or VocoFlo changes. Commit work and deliver APK/build evidence plus any specific unresolved hardware or compute decision.
-
-## Project boundaries
-
-Native Android with Kotlin/Jetpack Compose. Original branding: Ajay-TheLegend. Independent of VocoFlo, its credentials, backends, Firebase projects, and repositories. Preserve repository visibility. Keep songs, lyrics, recordings, stems, models, and secrets outside Git. No paid services, purchases, or cloud deployments are authorized.
+- **On-device vocal separation**: Uses local bass-preserving Mid-Side stereo vocal suppression (free, offline, zero paid APIs). Stereo studio mixes separate cleanly; mono tracks cannot be phase-cancelled and are flagged honestly. Neural stem separation (e.g., Demucs) requires an approved self-hosted backend or quantized on-device model decision.
+- **Physical hardware check**: Real wired headphone / USB mic routing, acoustic isolation, and 30-second / full-song start-to-end sync measurements must be verified on Ajay's physical Android phone using the built-in Audio Rig and Mix Studio sync telemetry.
